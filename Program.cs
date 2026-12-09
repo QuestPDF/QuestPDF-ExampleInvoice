@@ -29,7 +29,9 @@ Document
         });
     }))
     .GeneratePdfAndShow();
-    // .GeneratePdf("invoice.pdf");
+    //.GeneratePdf("invoice.pdf");
+    //.ShowInCompanion(); // see more: https://www.questpdf.com/companion.html
+
 
 void ComposeHeader(IContainer container)
 {
