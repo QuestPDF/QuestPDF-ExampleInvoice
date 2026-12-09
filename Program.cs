@@ -28,7 +28,8 @@ Document
             text.TotalPages();
         });
     }))
-    .GeneratePdf("invoice.pdf");
+    .GeneratePdfAndShow();
+    // .GeneratePdf("invoice.pdf");
 
 void ComposeHeader(IContainer container)
 {
@@ -74,10 +75,10 @@ void ComposeContent(IContainer container)
                 row.Spacing(50);
 
                 row.RelativeItem().Element(c =>
-                    ComposeAddress(c, "From", invoice.Seller));
+                    ComposeAddress(c, "Invoice from", invoice.Seller));
 
                 row.RelativeItem().Element(c =>
-                    ComposeAddress(c, "For", invoice.Customer));
+                    ComposeAddress(c, "Invoice to", invoice.Customer));
             });
 
             column.Item().Height(30);
@@ -89,12 +90,14 @@ void ComposeContent(IContainer container)
             column.Item()
                 .ShowIf(!string.IsNullOrWhiteSpace(invoice.Comments))
                 .PaddingTop(60)
+                .PreventPageBreak()
                 .Element(ComposeComments);
 
             column.Item()
                 .ExtendVertical()
                 .AlignBottom()
                 .PaddingTop(30)
+                .PreventPageBreak()
                 .Element(ComposePayment);
         });
 }
@@ -114,7 +117,7 @@ static void ComposeAddress(IContainer container, string title, Company company)
             $"""
             {company.Name}
             {company.Street}
-            {company.CityState}
+            {company.CityStateZip}
             Tax ID: {company.TaxId}
             """);
     });
@@ -135,31 +138,32 @@ void ComposeTable(IContainer container)
 
         table.Header(header =>
         {
-            header.Cell().Element(CellStyle).Text("#");
-            header.Cell().Element(CellStyle).PaddingBottom(5).Text("Product");
-            header.Cell().Element(CellStyle).AlignRight().Text("Unit price");
-            header.Cell().Element(CellStyle).AlignRight().Text("Quantity");
-            header.Cell().Element(CellStyle).AlignRight().Text("Total");
-
-            static IContainer CellStyle(IContainer container) => container
-                .DefaultTextStyle(x => x.Bold())
-                .BorderBottom(1)
-                .BorderColor(Colors.Black)
-                .PaddingVertical(5);
+            header.Cell().Element(HeaderCellStyle).Text("#");
+            header.Cell().Element(HeaderCellStyle).Text("Product");
+            header.Cell().Element(HeaderCellStyle).AlignRight().Text("Unit price");
+            header.Cell().Element(HeaderCellStyle).AlignRight().Text("Quantity");
+            header.Cell().Element(HeaderCellStyle).AlignRight().Text("Total");
         });
 
         foreach (var (index, product) in invoice.Products.Index())
         {
             table.Cell().Element(CellStyle).Text($"{index + 1}");
             table.Cell().Element(CellStyle).Text(product.Name);
-            table.Cell().Element(CellStyle).AlignRight().Text($"${product.UnitPrice:N2}");
+            table.Cell().Element(CellStyle).AlignRight().Text($"{product.UnitPrice:C}");
             table.Cell().Element(CellStyle).AlignRight().Text($"{product.Quantity}");
-            table.Cell().Element(CellStyle).AlignRight().Text($"${product.UnitPrice * product.Quantity:N2}");
-
-            static IContainer CellStyle(IContainer container)
-                => container.BorderBottom(1).BorderColor(Colors.Grey.Lighten2).PaddingVertical(5);
+            table.Cell().Element(CellStyle).AlignRight().Text($"{product.UnitPrice * product.Quantity:C}");
         }
     });
+
+    static IContainer HeaderCellStyle(IContainer container) => container
+        .DefaultTextStyle(x => x.Bold())
+        .BorderBottom(1)
+        .PaddingVertical(5);
+
+    static IContainer CellStyle(IContainer container) => container
+        .BorderBottom(1)
+        .BorderColor(Colors.Grey.Lighten2)
+        .PaddingVertical(5);
 }
 
 void ComposeGrandTotal(IContainer container)
@@ -168,7 +172,7 @@ void ComposeGrandTotal(IContainer container)
 
     container
         .AlignRight()
-        .Text($"Grand Total: ${grandTotal:N2}")
+        .Text($"Grand Total: {grandTotal:C}")
         .FontSize(14)
         .SemiBold();
 }
@@ -239,7 +243,7 @@ record Invoice(
     List<Product> Products,
     Payment Payment);
 
-record Company(string Name, string Street, string CityState, string TaxId);
+record Company(string Name, string Street, string CityStateZip, string TaxId);
 
 record Product(string Name, decimal UnitPrice, int Quantity);
 
