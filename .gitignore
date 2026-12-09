@@ -220,3 +220,6 @@ _Pvt_Extensions
 # Project Rider
 *.iml
 .idea
+
+# Generated invoice (written to the working directory)
+/invoice.pdf

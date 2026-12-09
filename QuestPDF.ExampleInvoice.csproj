@@ -5,14 +5,19 @@
         <OutputType>Exe</OutputType>
         <RootNamespace>QuestPDF.ExampleInvoice</RootNamespace>
         <LangVersion>14</LangVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="QuestPDF" Version="2026.7.2" />
+      <PackageReference Include="QuestPDF" Version="2026.9.2" />
     </ItemGroup>
 
     <ItemGroup>
-      <None Update="logo.png">
+      <None Update="invoice.json">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="logo.webp">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
     </ItemGroup>

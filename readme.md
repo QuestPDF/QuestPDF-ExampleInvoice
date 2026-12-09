@@ -29,9 +29,7 @@ The library is free for individuals, non-profits, open-source projects, and orga
 
 [Home Page](https://www.questpdf.com)
 &nbsp;&nbsp;•&nbsp;&nbsp;
-[Quick Start](https://www.questpdf.com/quick-start.html)
-&nbsp;&nbsp;•&nbsp;&nbsp;
-[Invoice Tutorial](https://www.questpdf.com/invoice-tutorial.html)
+[Getting Started](https://www.questpdf.com/getting-started.html)
 &nbsp;&nbsp;•&nbsp;&nbsp;
 [Features Overview](https://www.questpdf.com/features-overview.html)
 &nbsp;&nbsp;•&nbsp;&nbsp;
@@ -54,4 +52,4 @@ Follow our detailed tutorial and see how easy it is to generate a fully function
 
 <img width="300" alt="Example Invoice" src="https://github.com/user-attachments/assets/dd268fe2-e558-4b9a-944d-b2f41ce52940" />
 
-[![Read Real-world Invoice Tutorial](https://img.shields.io/badge/read%20tutorial-0288D1?style=for-the-badge)](https://www.questpdf.com/invoice-tutorial.html)
+[![Read Real-world Invoice Tutorial](https://img.shields.io/badge/read%20tutorial-0288D1?style=for-the-badge)](https://www.questpdf.com/getting-started.html)
